@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>StudyMesh — P2P Study Room</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Mesh</span><small>PEER STUDY NETWORK</small></span></a>
+      <div class="profile-card"><div class="avatar" id="my-avatar">S</div><div><strong id="my-name">Student</strong><small>Your local profile</small></div><button class="icon-button" id="edit-name" title="Edit name">✎</button></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-link active" data-panel="chat"><span>◉</span> Room chat</button>
+      <button class="nav-link" data-panel="notes"><span>▤</span> Shared notes</button>
+      <button class="nav-link" data-panel="tasks"><span>☑</span> Study tasks</button>
+      <div class="side-bottom"><div class="connection-card"><span class="status-dot" id="status-dot"></span><div><strong id="connection-label">Not connected</strong><small id="peer-count">0 peers online</small></div></div><p>Private rooms. Direct peer-to-peer sharing. No account required.</p></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1 id="page-heading">Room chat</h1></div><div class="room-controls"><input id="room-code" maxlength="40" placeholder="Enter room code" aria-label="Room code"/><button class="button primary" id="join-room">Join room</button><button class="button ghost" id="copy-room" disabled>Copy invite</button></div></header>
+      <div class="room-banner"><div><span class="banner-icon">⌘</span><div><strong id="room-title">No room joined</strong><small id="room-subtitle">Create or join a room using a shared code.</small></div></div><span class="room-tag" id="room-tag">OFFLINE</span></div>
+
+      <section class="panel active" id="panel-chat">
+        <div class="section-heading"><div><h2>Room conversation</h2><p>Discuss concepts and ask your classmates questions.</p></div><span class="subtle-pill">LIVE P2P</span></div>
+        <div class="chat-window" id="chat-messages"><div class="empty-state"><div class="empty-icon">✦</div><h3>Your study room starts here</h3><p>Join the same room code with classmates to start a direct conversation.</p></div></div>
+        <form class="composer" id="chat-form"><input id="chat-input" maxlength="1000" placeholder="Write a message…" autocomplete="off"/><button class="send-button" type="submit" aria-label="Send message">➤</button></form>
+      </section>
+
+      <section class="panel" id="panel-notes">
+        <div class="section-heading"><div><h2>Shared study notes</h2><p>Write a summary and share the latest version with everyone in the room.</p></div><span class="subtle-pill">COLLABORATIVE</span></div>
+        <div class="notes-card"><label for="shared-notes">ROOM NOTEBOOK</label><textarea id="shared-notes" maxlength="12000" placeholder="Start writing your class notes here…"></textarea><div class="notes-footer"><span id="note-status">Notes are stored on this device until shared.</span><button class="button primary" id="share-notes">Share notes with peers</button></div></div>
+      </section>
+
+      <section class="panel" id="panel-tasks">
+        <div class="section-heading"><div><h2>Study task board</h2><p>Keep track of what your group wants to complete.</p></div><span class="subtle-pill">SHARED LIST</span></div>
+        <form class="task-form" id="task-form"><input id="task-input" maxlength="120" placeholder="Add a task, e.g. Revise OS Unit 3"/><button class="button primary" type="submit">+ Add task</button></form>
+        <div class="task-list" id="task-list"><div class="empty-state compact"><div class="empty-icon">✓</div><h3>No tasks yet</h3><p>Add the first task for your study group.</p></div></div>
+      </section>
+      <footer class="footer">StudyMesh <span>•</span> Built for collaborative learning <span>•</span> Peer-to-peer connection</footer>
+    </main>
+    <aside class="rightbar"><div class="rightbar-head"><div><div class="eyebrow">ROOM MEMBERS</div><h3>Peers <span id="member-count">0</span></h3></div><span class="online-indicator"></span></div><div id="peer-list" class="peer-list"><div class="peer-placeholder">Join a room to see connected classmates.</div></div><div class="how-card"><div class="how-icon">↗</div><strong>How it works</strong><p>Everyone enters the same room code. Messages, notes and tasks travel directly between connected browsers.</p></div><div class="privacy-note">🔒 <span>Your content is shared with people who know the room code. Avoid posting sensitive information.</span></div></aside>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="name-dialog"><form method="dialog" id="name-form"><div class="dialog-head"><h2>Your display name</h2><button class="icon-button" value="cancel">✕</button></div><p>Choose how classmates see you in the room.</p><input id="name-input" maxlength="32" placeholder="Your name"/><button class="button primary full" value="save">Save name</button></form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
